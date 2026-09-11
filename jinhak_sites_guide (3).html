@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>진학 사이트 바로가기 | 수원공업고등학교 인문진로교육부</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:    #1a2e4a;
+      --navy-md: #2a4a72;
+      --navy-lt: #e8f0fb;
+      --teal:    #0e7c6e;
+      --teal-lt: #e3f4f1;
+      --amber:   #c47b12;
+      --amber-lt:#fff4e0;
+      --rose:    #b83355;
+      --rose-lt: #fce8ee;
+      --gray:    #f4f5f7;
+      --border:  #dde2ea;
+      --text:    #1c2537;
+      --muted:   #6b7a96;
+      --white:   #ffffff;
+      --radius:  10px;
+      --shadow:  0 2px 12px rgba(26,46,74,.08);
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #f0f3f8;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .page-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 24px 40px 20px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header-label {
+      font-size: 11px;
+      letter-spacing: .14em;
+      color: #91afd4;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .header-top h1 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -.5px;
+    }
+    .header-meta {
+      text-align: right;
+      font-size: 15px;
+      color: #91afd4;
+      line-height: 1.9;
+    }
+    .header-meta strong { color: var(--white); font-size: 16px; }
+
+    .content {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 24px 52px;
+    }
+
+    .notice {
+      background: var(--navy-lt);
+      border-left: 4px solid var(--navy-md);
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 13px;
+      color: var(--navy);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .notice strong { color: var(--navy-md); }
+
+    /* ── 섹션 ── */
+    .section { margin-bottom: 28px; }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--navy-lt);
+    }
+    .section-tag {
+      font-size: 10px;
+      font-weight: 600;
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 1px 8px;
+      border-radius: 20px;
+      margin-left: auto;
+    }
+
+    /* ── 그리드 ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    /* ── 카드 ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow);
+      transition: box-shadow .18s, transform .15s;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+    }
+    .card:hover {
+      box-shadow: 0 5px 20px rgba(26,46,74,.13);
+      transform: translateY(-2px);
+    }
+    .card.featured { border: 2px solid var(--navy-md); }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .badges { display: flex; gap: 4px; flex-wrap: wrap; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .badge-gov    { background: var(--navy-lt);  color: var(--navy-md); }
+    .badge-rec    { background: #fff3cd;          color: #856404; }
+    .badge-apply  { background: var(--teal-lt);  color: var(--teal); }
+    .badge-career { background: var(--amber-lt); color: var(--amber); }
+    .badge-arts   { background: var(--rose-lt);  color: var(--rose); }
+    .badge-school { background: var(--gray);     color: var(--muted); }
+    .badge-new    { background: #e8f5e9;          color: #2e7d32; }
+
+    .ext-icon {
+      width: 15px; height: 15px;
+      fill: none; stroke: #b0bec5;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .card-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .card-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+    .card-url  { font-size: 11px; color: #3b82f6; margin-top: 1px; }
+
+    .arts-only-badge {
+      position: absolute;
+      top: -1px; right: 10px;
+      font-size: 10px;
+      background: var(--rose);
+      color: var(--white);
+      padding: 2px 8px;
+      border-radius: 0 0 6px 6px;
+      font-weight: 700;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 28px 0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    @media (max-width: 600px) {
+      .page-header { padding: 18px 16px; }
+      .content { padding: 18px 12px 36px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: white; }
+      .card { break-inside: avoid; }
+      footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="header-top">
+    <div>
+      <h1>진학 사이트 바로가기</h1>
+    </div>
+    <div class="header-meta">
+      <strong>수원공업고등학교</strong><br>
+      <strong>인문진로교육부</strong> · 2026년 6월
+    </div>
+  </div>
+</header>
+
+<main class="content">
+
+  <div class="notice">
+    📌 <strong>「어디가」</strong>는 회원 가입 후 대학 정보·온라인 컨설팅까지 가능하니 꼭 활용하세요.&nbsp;&nbsp;
+    <span style="color:var(--rose);font-weight:700;">🎨 예체능 전용</span> 리본 사이트는 미술·음악·체육 계열 학생에게 특히 유용합니다.
+  </div>
+
+  <!-- ① 공식 대입 정보 포털 -->
+  <div class="section">
+    <div class="section-heading">🏛️ 공식 대입 정보 포털</div>
+    <div class="grid">
+
+      <a href="https://www.adiga.kr" target="_blank" class="card featured">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-rec">⭐ 필수</span><span class="badge badge-gov">교육부</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">대입정보포털 어디가</div>
+        <div class="card-desc">대학·학과·전형 검색, 입시결과, 온라인 컨설팅. 예체능 비실기전형 자료집 다운로드 가능</div>
+        <div class="card-url">adiga.kr</div>
+      </a>
+
+      <a href="https://www.academyinfo.go.kr" target="_blank" class="card">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-gov">교육부</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">대학 알리미</div>
+        <div class="card-desc">전국 대학 취업률·등록금·충원율 등 공식 통계 정보</div>
+        <div class="card-url">academyinfo.go.kr</div>
+      </a>
+
+      <a href="https://www.procollege.kr" target="_blank" class="card">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-gov">교육부</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">전문대학 포털</div>
+        <div class="card-desc">전문대학 입시 정보 중점 안내</div>
+        <div class="card-url">procollege.kr</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ② 지역 교육청 진학 센터 -->
+  <div class="section">
+    <div class="section-heading">🏫 지역 교육청 진학 센터</div>
+    <div class="grid">
+
+      <a href="https://more.goe.go.kr/jinhak/index.do" target="_blank" class="card">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-gov">경기도교육청</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">경기진학정보센터</div>
+        <div class="card-desc">진학 정보 안내 및 화상상담 서비스 지원</div>
+        <div class="card-url">more.goe.go.kr/jinhak</div>
+      </a>
+
+      <a href="https://www.jinhak.or.kr/index.do" target="_blank" class="card">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-gov">서울시교육청</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">서울진로진학정보센터</div>
+        <div class="card-desc">다양한 대입진학 관련 정보 제공</div>
+        <div class="card-url">jinhak.or.kr</div>
+      </a>
+
+      <a href="https://goejinhak.kr" target="_blank" class="card">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-school">학교 전용</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">경기진로진학 모음집</div>
+        <div class="card-desc">학교에만 제공되는 진학 자료 모음 (학교에서 아이디·비번 제공)</div>
+        <div class="card-url">goejinhak.kr</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ③ 원서접수 및 합격예측 -->
+  <div class="section">
+    <div class="section-heading">📬 원서접수 및 합격예측</div>
+    <div class="grid">
+
+      <a href="https://www.uwayapply.com" target="_blank" class="card">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-apply">원서접수</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">유웨이</div>
+        <div class="card-desc">모의고사 성적 분석, 내신·수능 성적 산출, 합격 진단, 대면·비대면 컨설팅</div>
+        <div class="card-url">uwayapply.com</div>
+      </a>
+
+      <a href="https://www.jinhakapply.com" target="_blank" class="card">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-apply">원서접수</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">진학사</div>
+        <div class="card-desc">모의지원 및 합격예측 서비스 제공</div>
+        <div class="card-url">jinhakapply.com</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ④ 기타 (수능·학생부·입시분석·진로탐색 통합) -->
+  <div class="section">
+    <div class="section-heading">📌 기타
+      <span class="section-tag">신규 추가 포함</span>
+    </div>
+    <div class="grid">
+
+      <a href="https://www.suneung.re.kr" target="_blank" class="card">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-gov">평가원</span><span class="badge badge-new">신규</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">한국교육과정평가원 (수능)</div>
+        <div class="card-desc">수능 공식 안내, 기출문제·모의평가 원본 무료 다운로드</div>
+        <div class="card-url">suneung.re.kr</div>
+      </a>
+
+      <a href="https://www.mycsat.re.kr" target="_blank" class="card">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-gov">교육부</span><span class="badge badge-new">신규</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">수능 원서 온라인 사전입력</div>
+        <div class="card-desc">수능 응시원서 온라인 사전입력 공식 시스템 (PC·모바일 가능)</div>
+        <div class="card-url">mycsat.re.kr</div>
+      </a>
+
+      <a href="https://www.neisplus.kr" target="_blank" class="card">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-gov">교육부</span><span class="badge badge-new">신규</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">나이스플러스 (NEIS+)</div>
+        <div class="card-desc">학적·성적·학교생활정보 조회, 학생부 열람 및 대입전형자료 제출</div>
+        <div class="card-url">neisplus.kr</div>
+      </a>
+
+      <a href="https://www.ebsi.co.kr" target="_blank" class="card">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-apply">무료 강의</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">EBSi 입시정보</div>
+        <div class="card-desc">입시 뉴스매거진, 설명회, 1:1 논술 첨삭, 예체능 계열 입시 설명회 영상 제공</div>
+        <div class="card-url">ebsi.co.kr</div>
+      </a>
+
+      <a href="https://www.career.go.kr" target="_blank" class="card">
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-career">진로심리검사</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">커리어넷</div>
+        <div class="card-desc">직업적성검사·직업가치관검사 등 진로심리검사 제공</div>
+        <div class="card-url">career.go.kr</div>
+      </a>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ⑤ 예체능 계열 전용 -->
+  <div class="section">
+    <div class="section-heading">🎨 예체능 계열 전용 사이트</div>
+    <div class="grid">
+
+      <a href="https://info.kusf.or.kr" target="_blank" class="card">
+        <div class="arts-only-badge">🏃 체육 전용</div>
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-arts">체육특기자</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">체육특기자대입포털</div>
+        <div class="card-desc">한국대학스포츠협의회 운영. 종목별 체육특기자 수시 입학 정보 전부 제공</div>
+        <div class="card-url">info.kusf.or.kr</div>
+      </a>
+
+      <a href="https://www.karts.ac.kr/main/appl.do" target="_blank" class="card">
+        <div class="arts-only-badge">🎵 음악·무용·연극</div>
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-arts">국립예술대</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">한국예술종합학교 입학정보</div>
+        <div class="card-desc">음악원·연극원·영상원·무용원·미술원·전통예술원 모집요강 및 기출문제</div>
+        <div class="card-url">karts.ac.kr</div>
+      </a>
+
+      <a href="https://artsedu.re.kr/home/kor/main.do" target="_blank" class="card">
+        <div class="arts-only-badge">🎨 예술 공통</div>
+        <div class="card-top">
+          <div class="badges"><span class="badge badge-arts">평가원</span></div>
+          <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="card-name">학교예술교육포털</div>
+        <div class="card-desc">학교 현장 예술교육 지원 및 예술 관련 다양한 교육 정보 제공</div>
+        <div class="card-url">artsedu.re.kr</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 자료 다운로드 섹션 -->
+  <div style="max-width:1080px;margin:0 auto;padding:0 24px 52px;">
+
+    <div style="border-top:2px solid var(--navy-lt);padding-top:32px;">
+      <div class="section-heading">📥 자료 다운로드</div>
+
+      <!-- 면접 자료 -->
+      <div style="margin-bottom:24px;">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:10px;">📋 면접 전형 자료</div>
+        <div class="grid">
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/(세종) 2027학년도 대입 수시모집 면접전형 자료집.pdf" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-gov">PDF</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">(세종) 2027 수시모집 면접전형 자료집</div>
+            <div class="card-desc">2027학년도 대입 수시모집 면접전형 자료집</div>
+          </a>
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/(울산광역시교육청) 2026 대입 면접 후기 자료집1(가천대~부산대).pdf" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-gov">PDF</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2026 대입 면접 후기 자료집 1</div>
+            <div class="card-desc">가천대 ~ 부산대 (울산광역시교육청)</div>
+          </a>
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/(울산광역시교육청) 2026 대입 면접 후기 자료집2(부산대~홍익대).pdf" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-gov">PDF</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2026 대입 면접 후기 자료집 2</div>
+            <div class="card-desc">부산대 ~ 홍익대 (울산광역시교육청)</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 전문대 자료 -->
+      <div style="margin-bottom:24px;">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:10px;">🏫 전문대학 자료</div>
+        <div class="grid">
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/2027학년도 수시모집 전문대학 계약학과_전문대교협 채용석_260806.pdf" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-apply">PDF</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2027 전문대학 계약학과</div>
+            <div class="card-desc">2027학년도 수시모집 전문대학 계약학과 현황</div>
+          </a>
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/2027학년도 전문대 무시험 연계편입 현황_채용석(전문대교협)_260824.pdf" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-apply">PDF</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2027 전문대 무시험 연계편입</div>
+            <div class="card-desc">2027학년도 전문대 무시험 연계편입 현황</div>
+          </a>
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/2027학년도 전문대학 특성화학과_전문대교협 채용석_260807.pdf" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-apply">PDF</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2027 전문대학 특성화학과</div>
+            <div class="card-desc">2027학년도 전문대학 특성화학과 현황</div>
+          </a>
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/2027 전문대 수시모집 상담자료Ⅰ(전체)_전문대교협(20260813 수정본).xlsb" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-apply">Excel</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2027 전문대 수시 상담자료 Ⅰ (전체)</div>
+            <div class="card-desc">전문대교협 수시모집 전체 상담자료</div>
+          </a>
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/2027 전문대 수시모집 상담자료Ⅱ(소계열별)_전문대교협(20260813 수정본).xlsb" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-apply">Excel</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2027 전문대 수시 상담자료 Ⅱ (소계열별)</div>
+            <div class="card-desc">전문대교협 수시모집 소계열별 상담자료</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 특성화고·진학 자료 -->
+      <div style="margin-bottom:24px;">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:10px;">🎓 특성화고·진학 자료</div>
+        <div class="grid">
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/2027학년도 특성화고교졸업자 특별전형 (1).pdf" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-school">PDF</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2027 특성화고교졸업자 특별전형</div>
+            <div class="card-desc">특성화고 졸업자 특별전형 모집 현황</div>
+          </a>
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/2027학년도_직업군인_장교부사관_정리_한민고_이재훈_수정본.pdf" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-school">PDF</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2027 직업군인 장교·부사관 정리</div>
+            <div class="card-desc">장교·준사관·부사관 진로 안내 자료</div>
+          </a>
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/2027_8_체육대학_입시의_이해_및_준비_방법-경기진협.pdf" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-arts">PDF</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">체육대학 입시의 이해 및 준비 방법</div>
+            <div class="card-desc">경기진협 체육대학 입시 안내 자료</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 대입전형 분석 자료 -->
+      <div style="margin-bottom:24px;">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:10px;">📊 대입전형 분석 자료</div>
+        <div class="grid">
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/(인천시교육청) 2028 대입전형 프리뷰(배포용).pdf" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-gov">PDF</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2028 대입전형 프리뷰 (인천시교육청)</div>
+            <div class="card-desc">2028학년도 대입전형 미리보기</div>
+          </a>
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/2028 대입전형 프리뷰(인천광역시교육청).pdf" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-gov">PDF</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2028 대입전형 프리뷰 (인천광역시교육청)</div>
+            <div class="card-desc">2028학년도 대입전형 시행계획 분석</div>
+          </a>
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/2028 대학 입학전형 시행계획 분석(전북특별자치도교육청).pdf" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-gov">PDF</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2028 대입전형 시행계획 분석 (전북교육청)</div>
+            <div class="card-desc">전북특별자치도교육청 대입전형 분석 자료</div>
+          </a>
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/2026 의치한약수 어디가 수시입결(김현석,권오성)ver0812.xlsx" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-apply">Excel</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2026 의치한약수 수시 입결</div>
+            <div class="card-desc">어디가 기준 의치한약수 수시 입시결과</div>
+          </a>
+          <a href="https://raw.githubusercontent.com/sugong-jinhak/jinhak/main/2027_수시일정달력(한민고이재훈)_최종-1.xlsx" download class="card">
+            <div class="card-top"><div class="badges"><span class="badge badge-apply">Excel</span></div><svg class="ext-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="card-name">2027 수시 일정 달력</div>
+            <div class="card-desc">2027학년도 수시모집 일정 달력</div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  수원공업고등학교 인문진로교육부 · 2026년 6월 · 전문적 학습 공동체 자료
+</footer>
+
+</body>
+</html>
