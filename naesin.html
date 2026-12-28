@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>수원공고 내신 계산기</title>
-<meta name="claude:search" content="수원공업고등학교 학생용 내신 계산기. 과목별 단위수와 석차등급을 넣으면 학기별·전체 평균 등급을 계산하고, 9등급제 성적을 5등급제로 환산한다. 평균은 바늘이 움직이는 남색 계기판으로, 과목별 등급은 막대로 보여 주는 휴대폰용 한 페이지 웹앱. 제목 옆 QR 코드를 누르면 크게 보인다. 내신 등급 계산기, 5등급제 환산기.">
+<meta name="claude:search" content="수원공업고등학교 학생용 내신 계산기. 과목별 단위수와 석차등급을 넣으면 학기별·전체 평균 등급을 계산하고, 5등급제와 9등급제 평균을 서로 환산한다. 평균은 바늘이 움직이는 남색 계기판으로, 과목별 등급은 막대로 보여 주는 휴대폰용 한 페이지 웹앱. 제목 옆 QR 코드를 누르면 크게 보인다. 내신 등급 계산기, 5등급제 환산기.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#edf1f9,#0e1424);--card:light-dark(#fff,#182038);--ink:light-dark(#14275a,#eef1f8);--sub:light-dark(#4b5774,#b2bcd4);--line:light-dark(#d3dbec,#35405f);--track:light-dark(#dde4f2,#2b3657);--hi:light-dark(#14275a,#a9bdff);--lo:light-dark(#d3dcf1,#2b3860);--onhi:light-dark(#fff,#101a38);--onlo:light-dark(#14275a,#eef1f8);--mark:#ff6b35;--err:light-dark(#b3261e,#ffb4ab)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -51,7 +51,7 @@ main{padding-block:12px 28px}
 <button id="qr" aria-label="QR 코드 크게 보기"><svg viewBox="0 0 37 37" aria-hidden="true"><path id="qrp" stroke="#14275a" d="M2 2.5h7m9 0h1m1 0h2m3 0h1m2 0h7m-33 1h1m5 0h1m2 0h2m4 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m6 0h2m3 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h5m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h1m6 0h1m1 0h1m2 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m1 0h1m1 0h1m1 0h1m1 0h5m1 0h1m-25 1h1m1 0h5m2 0h3m1 0h2m2 0h1m1 0h1m3 0h2m1 0h5m-27 1h1m3 0h1m1 0h4m3 0h4m2 0h1m2 0h2m1 0h2m1 0h1m-33 1h4m2 0h1m1 0h3m1 0h4m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m-31 1h2m1 0h1m3 0h1m4 0h1m3 0h2m2 0h1m1 0h1m1 0h2m1 0h3m1 0h1m-33 1h1m4 0h3m2 0h1m1 0h1m1 0h3m5 0h4m1 0h3m2 0h1m-33 1h1m1 0h2m1 0h1m3 0h1m3 0h1m1 0h1m2 0h1m4 0h1m2 0h2m3 0h2m-33 1h9m2 0h7m3 0h2m2 0h2m1 0h4m-32 1h1m2 0h1m3 0h4m2 0h3m5 0h10m-28 1h2m1 0h3m4 0h3m1 0h1m4 0h1m1 0h2m1 0h2m3 0h1m-33 1h1m4 0h1m2 0h2m1 0h3m2 0h1m1 0h3m2 0h1m1 0h3m1 0h2m1 0h1m-32 1h2m2 0h2m1 0h4m1 0h4m1 0h1m2 0h1m3 0h4m1 0h2m-32 1h3m1 0h2m1 0h1m2 0h1m1 0h5m4 0h1m1 0h1m2 0h7m-31 1h1m2 0h11m2 0h2m2 0h1m2 0h1m1 0h3m1 0h2m-33 1h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h3m4 0h2m2 0h1m2 0h1m2 0h1m-33 1h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m3 0h1m12 0h1m-32 1h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m3 0h2m3 0h3m1 0h2m1 0h1m-33 1h1m1 0h1m1 0h5m1 0h1m3 0h1m1 0h2m1 0h1m2 0h1m1 0h5m-21 1h4m4 0h2m1 0h3m2 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h5m1 0h1m1 0h1m3 0h4m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h2m1 0h3m1 0h1m1 0h5m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h3m2 0h3m2 0h1m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2m3 0h2m1 0h5m2 0h1m-31 1h1m5 0h1m2 0h1m1 0h1m2 0h2m2 0h1m1 0h3m5 0h3m-31 1h7m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m2 0h4m1 0h1m3 0h1"/></svg></button></div>
 <dialog id="qrd" aria-label="앱 QR 코드"><svg viewBox="0 0 37 37" role="img" aria-label="내신 계산기 링크 QR 코드"><use href="#qrp"/></svg>
 <p>휴대폰 카메라로 찍으면 내신 계산기가 열립니다.</p><button id="qrx">닫기</button></dialog>
-<div class="seg" id="tabs"><button id="tab-calc" data-v="calc">내신 계산</button><button id="tab-conv" data-v="conv">9등급 → 5등급 환산</button></div>
+<div class="seg" id="tabs"><button id="tab-calc" data-v="calc">내신 계산</button><button id="tab-conv" data-v="conv">등급 환산</button></div>
 <div class="card dial"><svg viewBox="0 0 320 174" aria-hidden="true"><g id="arc"></g><g id="needle"><path d="M58 160L160 153V167Z" fill="var(--mark)"/></g><circle cx="160" cy="160" r="13" fill="var(--mark)"/><circle cx="160" cy="160" r="5" fill="var(--card)"/></svg>
 <div aria-live="polite" aria-atomic="true"><div id="big"></div><p id="cap"></p><p id="sub"></p></div></div>
 </div></header>
@@ -91,8 +91,9 @@ select.bad{border:2px solid var(--err)}
 .bar .on{background:var(--mark);color:#141b2d}
 </style>
 <section id="conv" hidden>
-<div class="seg" id="ways"><button id="way-avg" data-v="avg">평균 등급으로</button><button id="way-rank" data-v="rank">석차로 (과목별)</button></div>
+<div class="seg" id="ways"><button id="way-a59" data-v="a59">5 → 9등급</button><button id="way-avg" data-v="avg">9 → 5등급</button><button id="way-rank" data-v="rank">석차로</button></div>
 <div class="card" style="margin-top:12px">
+<div class="f one" id="f-a59"><label for="avg5">5등급제 평균 등급 (1.00~5.00)<input id="avg5" inputmode="decimal" placeholder="예: 2.00" autocomplete="off"></label></div>
 <div class="f one" id="f-avg"><label for="avg">9등급제 평균 등급 (1.00~9.00)<input id="avg" inputmode="decimal" placeholder="예: 3.25" autocomplete="off"></label></div>
 <div class="f" id="f-rank" hidden>
 <label for="rank">석차<input id="rank" inputmode="numeric" placeholder="예: 12" autocomplete="off"></label>
@@ -106,7 +107,7 @@ select.bad{border:2px solid var(--err)}
 <style>footer{color:var(--sub);font-size:14px;padding:16px 0 32px}footer p{margin:0 0 8px}</style>
 </main>
 <footer><div class="in">
-<p>평균 환산은 경기진학지도협의회 「협력교 2025학년도 1학년 1~2학기 성적 분석자료」(63개교 16,110명)의 누적비 대응표를 따릅니다. 공식 환산이 아닌 참고값이며, 대학별 반영 방식과 다를 수 있습니다.</p>
+<p>평균 환산은 경기진학지도협의회 「협력교 2025학년도 1학년 1~2학기 성적 분석자료」(63개교 16,110명)의 누적비 대응표를 따릅니다. 1학년 공통과목 기준이라 전공 비중이 큰 우리 학교에서는 차이가 날 수 있습니다. 공식 환산이 아닌 참고값이며, 대학별 반영 방식과 다를 수 있습니다.</p>
 <p>입력한 성적은 이 기기에만 저장되고 전송되지 않습니다. 함께 쓰는 컴퓨터에서는 다 쓴 뒤 <button id="wipe" style="border:0;background:none;padding:8px 2px;color:var(--ink);text-decoration:underline">전체 지우기</button>를 눌러 주세요.</p>
 <p style="text-align:center;margin-top:16px">수원공업고등학교 인문진로교육부 염인선</p>
 </div></footer>
@@ -119,10 +120,11 @@ const cut=(C,g)=>g?C[g-1]:0;
 // i번째 값 = 5등급제 평균 (12+i)/12 에 해당하는 9등급제 평균
 const T=[1.39,1.53,1.73,1.87,2.03,2.18,2.31,2.45,2.61,2.73,2.88,3.0,3.16,3.28,3.41,3.54,3.68,3.8,3.95,4.08,4.21,4.34,4.48,4.61,4.75,4.87,5.0,5.12,5.24,5.33,5.47,5.59,5.71,5.83,5.98,6.09,6.25,6.36,6.5,6.61,6.72,6.81,6.94,7.05,7.18,7.3,7.45,7.62,8.97];
 const to5=a=>{if(a<=T[0])return 1;const i=T.findIndex(x=>x>=a);return i<0?5:(11+i+(a-T[i-1])/(T[i]-T[i-1]))/12};
+const to9=a=>{const t=a*12-12,i=Math.min(47,Math.floor(t+1e-9));return T[i]+(T[i+1]-T[i])*(t-i)};
 const byRank=(C,r,t,n)=>{const g=k=>C.findIndex(c=>k<=Math.round(n*c/100))+1,a=g(r),b=g(r+t-1);
   if(a===b)return a;const m=(r+(t-1)/2)/n*100;return C.findIndex(c=>m<=c)+1};
 const blank=()=>['국어','수학','영어','전공1','전공2','전공3'].map(n=>({n,c:'',g:''}));
-const fresh=()=>({tab:'calc',mode:'5',sem:'1-1',way:'avg',d:{5:{},9:{}},conv:{avg:'',rank:'',ties:'',total:''}});
+const fresh=()=>({tab:'calc',mode:'5',sem:'1-1',way:'a59',d:{5:{},9:{}},conv:{avg5:'',avg:'',rank:'',ties:'',total:''}});
 let S=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const rows=()=>S.d[S.mode][S.sem]??=blank();
@@ -164,15 +166,20 @@ function result(){
   save();
   if(S.tab==='calc'){
     const all=mean(Object.values(S.d[S.mode]).flat()),miss=rows().filter(r=>r.g&&!r.c).length;
-    const sum=Object.values(S.d[S.mode]).flat().reduce((t,r)=>t+(r.g&&r.c?+r.c:0),0),sem=`${S.sem}학기만 ${f(mean(rows()))}`;
+    const sum=Object.values(S.d[S.mode]).flat().reduce((t,r)=>t+(r.g&&r.c?+r.c:0),0);
     for(const b of $('sems').children)b.lastChild.textContent=f(mean(S.d[S.mode][b.dataset.v]||[]));
-    dial(+S.mode,all,f(all),all==null?'과목별 단위수와 등급을 골라 주세요':`${span()} 누적 평균 · 반영 ${sum}${unit()}`,S.mode==='9'?`${sem} · 5등급제 환산 ${f(all&&to5(all))}`:sem);
+    dial(+S.mode,all,f(all),all==null?'과목별 단위수와 등급을 골라 주세요':`${span()} 누적 평균 · 반영 ${sum}${unit()}`,S.mode==='9'?`5등급제로는 약 ${f(all&&to5(all))}`:`9등급제로는 약 ${f(all&&to9(all))}`);
     $('warn').textContent=miss?'단위수를 넣지 않은 과목은 계산에서 빠졌습니다.':'';
     [...$('rows').children].forEach((e,i)=>e.children[1].classList.toggle('bad',!!(rows()[i].g&&!rows()[i].c)));
     return;
   }
   const v=S.conv;let a=null,b=null,msg='';
-  if(S.way==='avg'){
+  if(S.way==='a59'){
+    const x=v.avg5.trim()===''?null:Number(v.avg5.replace(',','.'));
+    if(x!=null&&!(x>=1&&x<=5))msg='1부터 5 사이의 숫자를 넣어 주세요.';
+    else{if(x!=null){a=x;b=to9(x)}msg='작년까지의 9등급제 입시 결과와 대략 견줘 볼 때 쓰세요. 대학이 이 값으로 선발하는 것은 아닙니다. 전 과목 1등급(1.00)은 9등급제 1.39로 나옵니다.'}
+    dial(9,b,f(b),'9등급제 환산 평균 (추정)',`5등급제 평균 ${f(a)}`);
+  }else if(S.way==='avg'){
     const x=v.avg.trim()===''?null:Number(v.avg.replace(',','.'));
     if(x!=null&&!(x>=1&&x<=9))msg='1부터 9 사이의 숫자를 넣어 주세요.';
     else if(x!=null){a=x;b=to5(x);msg='전체 평균 등급을 비교하는 값입니다. 과목 하나의 등급은 ‘석차로’에서 확인하세요.'}
@@ -191,7 +198,7 @@ function result(){
 function draw(){
   press('tabs',S.tab);press('modes',S.mode);press('sems',S.sem);press('ways',S.way);
   $('calc').hidden=S.tab!=='calc';$('conv').hidden=S.tab!=='conv';
-  $('f-avg').hidden=S.way!=='avg';$('f-rank').hidden=$('bars').hidden=$('bnote').hidden=S.way!=='rank';
+  $('f-a59').hidden=S.way!=='a59';$('f-avg').hidden=S.way!=='avg';$('f-rank').hidden=$('bars').hidden=$('bnote').hidden=S.way!=='rank';
   for(const k in S.conv)$(k).value=S.conv[k];
   drawRows();result();
 }
@@ -200,7 +207,7 @@ const twice=(b,fn)=>{const t=b.textContent;let on=0,h;b.onclick=()=>{clearTimeou
 function start(d){
   let s=d&&d.S;
   if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(s&&s.d&&s.conv)S={...fresh(),...s};
+  if(s&&s.d&&s.conv)S={...fresh(),...s,conv:{...fresh().conv,...s.conv}};
   $('sems').innerHTML=SEM.map(s=>`<button id="sem-${s}" data-v="${s}">${s}<small></small></button>`).join('');
   for(const [id,k] of [['tabs','tab'],['modes','mode'],['sems','sem'],['ways','way']])
     $(id).onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){S[k]=v;draw()}};
