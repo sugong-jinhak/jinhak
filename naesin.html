@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수원공고 내신 계산기</title>
+<meta name="claude:search" content="수원공업고등학교 학생용 내신 계산기. 과목별 단위수와 석차등급을 넣으면 학기별·전체 평균 등급을 계산하고, 9등급제 성적을 5등급제로 환산한다. 평균은 바늘이 움직이는 남색 계기판으로, 과목별 등급은 막대로 보여 주는 휴대폰용 한 페이지 웹앱. 제목 옆 QR 코드를 누르면 크게 보인다. 내신 등급 계산기, 5등급제 환산기.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#edf1f9,#0e1424);--card:light-dark(#fff,#182038);--ink:light-dark(#14275a,#eef1f8);--sub:light-dark(#4b5774,#b2bcd4);--line:light-dark(#d3dbec,#35405f);--track:light-dark(#dde4f2,#2b3657);--hi:light-dark(#14275a,#a9bdff);--lo:light-dark(#d3dcf1,#2b3860);--onhi:light-dark(#fff,#101a38);--onlo:light-dark(#14275a,#eef1f8);--mark:#ff6b35;--err:light-dark(#b3261e,#ffb4ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
+.in{max-width:640px;margin:auto;padding-inline:16px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+input,select{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 8px}
+select:has(option[value=""]:checked){color:var(--sub)}
+select{appearance:none;padding-right:18px;background:var(--card) no-repeat right 7px center/9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237f8db5' stroke-width='1.8'/%3E%3C/svg%3E")}
+.card{background:var(--card);border-radius:20px;padding:14px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+[hidden]{display:none!important}
+.seg{display:flex;gap:4px;background:var(--track);border-radius:14px;padding:4px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:11px;background:none;padding:0 4px}
+.seg button[aria-pressed=true]{background:var(--hi);color:var(--onhi);font-weight:700}
+.note{color:var(--sub);font-size:14px;margin:10px 0}
+label{font-size:14px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:20px 0 0}
+h1{font-size:24px;line-height:1.15;margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#qr{flex:none;width:76px;height:76px;padding:3px;border:0;border-radius:10px;background:#fff}
+#qr svg,#qrd svg{display:block;width:100%;height:auto}
+#qrd{border:0;border-radius:20px;padding:20px;width:min(340px,calc(100vw - 32px));background:#fff;color:#14275a;text-align:center}
+#qrd::backdrop{background:#0e1424b3}#qrd p{margin:12px 0}
+#qrx{width:100%;min-height:46px;border:0;border-radius:12px;background:#14275a;color:#fff;font-weight:700}
+.dial{margin-top:12px;padding:16px 16px 18px;text-align:center}
+.dial svg{display:block;width:100%;max-width:380px;margin:auto}
+.dial text{font-size:16px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+#needle{transform-origin:160px 160px;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+#big{font-size:56px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;margin-top:8px}
+#cap{color:var(--sub);font-size:15px;margin:2px 0 0}
+#sub{display:inline-block;margin:12px 0 0;padding:6px 16px;border-radius:99px;background:var(--track);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+main{padding-block:12px 28px}
+</style>
+<header><div class="in">
+<div class="top"><h1>수원공고 내신 계산기</h1>
+<button id="qr" aria-label="QR 코드 크게 보기"><svg viewBox="0 0 37 37" aria-hidden="true"><path id="qrp" stroke="#14275a" d="M2 2.5h7m9 0h1m1 0h2m3 0h1m2 0h7m-33 1h1m5 0h1m2 0h2m4 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m6 0h2m3 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h5m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h1m6 0h1m1 0h1m2 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m1 0h1m1 0h1m1 0h1m1 0h5m1 0h1m-25 1h1m1 0h5m2 0h3m1 0h2m2 0h1m1 0h1m3 0h2m1 0h5m-27 1h1m3 0h1m1 0h4m3 0h4m2 0h1m2 0h2m1 0h2m1 0h1m-33 1h4m2 0h1m1 0h3m1 0h4m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m-31 1h2m1 0h1m3 0h1m4 0h1m3 0h2m2 0h1m1 0h1m1 0h2m1 0h3m1 0h1m-33 1h1m4 0h3m2 0h1m1 0h1m1 0h3m5 0h4m1 0h3m2 0h1m-33 1h1m1 0h2m1 0h1m3 0h1m3 0h1m1 0h1m2 0h1m4 0h1m2 0h2m3 0h2m-33 1h9m2 0h7m3 0h2m2 0h2m1 0h4m-32 1h1m2 0h1m3 0h4m2 0h3m5 0h10m-28 1h2m1 0h3m4 0h3m1 0h1m4 0h1m1 0h2m1 0h2m3 0h1m-33 1h1m4 0h1m2 0h2m1 0h3m2 0h1m1 0h3m2 0h1m1 0h3m1 0h2m1 0h1m-32 1h2m2 0h2m1 0h4m1 0h4m1 0h1m2 0h1m3 0h4m1 0h2m-32 1h3m1 0h2m1 0h1m2 0h1m1 0h5m4 0h1m1 0h1m2 0h7m-31 1h1m2 0h11m2 0h2m2 0h1m2 0h1m1 0h3m1 0h2m-33 1h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h3m4 0h2m2 0h1m2 0h1m2 0h1m-33 1h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m3 0h1m12 0h1m-32 1h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m3 0h2m3 0h3m1 0h2m1 0h1m-33 1h1m1 0h1m1 0h5m1 0h1m3 0h1m1 0h2m1 0h1m2 0h1m1 0h5m-21 1h4m4 0h2m1 0h3m2 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h5m1 0h1m1 0h1m3 0h4m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h2m1 0h3m1 0h1m1 0h5m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h3m2 0h3m2 0h1m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2m3 0h2m1 0h5m2 0h1m-31 1h1m5 0h1m2 0h1m1 0h1m2 0h2m2 0h1m1 0h3m5 0h3m-31 1h7m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m2 0h4m1 0h1m3 0h1"/></svg></button></div>
+<dialog id="qrd" aria-label="앱 QR 코드"><svg viewBox="0 0 37 37" role="img" aria-label="내신 계산기 링크 QR 코드"><use href="#qrp"/></svg>
+<p>휴대폰 카메라로 찍으면 내신 계산기가 열립니다.</p><button id="qrx">닫기</button></dialog>
+<div class="seg" id="tabs"><button id="tab-calc" data-v="calc">내신 계산</button><button id="tab-conv" data-v="conv">9등급 → 5등급 환산</button></div>
+<div class="card dial"><svg viewBox="0 0 320 174" aria-hidden="true"><g id="arc"></g><g id="needle"><path d="M58 160L160 153V167Z" fill="var(--mark)"/></g><circle cx="160" cy="160" r="13" fill="var(--mark)"/><circle cx="160" cy="160" r="5" fill="var(--card)"/></svg>
+<div aria-live="polite" aria-atomic="true"><div id="big"></div><p id="cap"></p><p id="sub"></p></div></div>
+</div></header>
+<main class="in">
+<style>
+.row{display:grid;grid-template-columns:1fr 82px 78px 28px;gap:6px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row i{grid-column:1/-1;height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.row i::after{content:"";display:block;height:100%;width:var(--w);border-radius:5px;background:var(--hi);transition:width .5s}
+.row.major i::after{background:var(--mark)}
+.head span{white-space:nowrap}.head{font-size:14px;color:var(--sub);border:0;padding:2px 0 8px}
+.row .x{height:44px;border:0;background:none;color:var(--sub);font-size:22px}
+select.bad{border:2px solid var(--err)}
+.act{display:flex;gap:8px;margin-top:12px}
+.act button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:none;padding:0 14px}
+.act .add{flex:1;border:0;background:var(--track);font-weight:700}
+#sems button{line-height:1.25;padding:5px 0}#sems small{display:block;font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
+#warn{color:var(--err);font-size:14px;margin:10px 0 0}
+</style>
+<section id="calc">
+<div class="seg" id="modes" aria-label="등급제"><button id="mode-5" data-v="5">5등급제 (1·2학년)</button><button id="mode-9" data-v="9">9등급제 (3학년)</button></div>
+<div class="seg" id="sems" aria-label="학기" style="margin-top:8px"></div>
+<div class="card" style="margin-top:12px">
+<div class="row head"><span>과목</span><span id="unit"></span><span>석차등급</span><span></span></div>
+<div id="rows"></div>
+<p id="warn" role="status"></p>
+<div class="act"><button class="add" id="add-major">+ 전공</button><button class="add" id="add">+ 과목</button><button id="clear">지우기</button></div>
+</div>
+<p class="note">주황색 막대는 전공 과목입니다. 이름 대신 전공1, 전공2로 적으면 됩니다. 석차등급이 없는 과목은 등급을 비워 두면 평균에서 빠집니다.</p>
+</section>
+<style>
+.f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}
+.f.one{grid-template-columns:1fr}
+.bars{margin-top:22px;position:relative}
+.bars p{margin:0 0 4px;font-size:14px;color:var(--sub)}
+.bar{display:flex;gap:2px;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.bar span{height:44px;display:grid;place-items:center;background:var(--track);font-size:14px;font-weight:700}
+.bar .on{background:var(--mark);color:#141b2d}
+</style>
+<section id="conv" hidden>
+<div class="seg" id="ways"><button id="way-avg" data-v="avg">평균 등급으로</button><button id="way-rank" data-v="rank">석차로 (과목별)</button></div>
+<div class="card" style="margin-top:12px">
+<div class="f one" id="f-avg"><label for="avg">9등급제 평균 등급 (1.00~9.00)<input id="avg" inputmode="decimal" placeholder="예: 3.25" autocomplete="off"></label></div>
+<div class="f" id="f-rank" hidden>
+<label for="rank">석차<input id="rank" inputmode="numeric" placeholder="예: 12" autocomplete="off"></label>
+<label for="ties">동점 인원<input id="ties" inputmode="numeric" placeholder="1" autocomplete="off"></label>
+<label for="total">수강자 수<input id="total" inputmode="numeric" placeholder="예: 120" autocomplete="off"></label></div>
+<p id="cmsg" class="note" role="status"></p>
+<div class="bars" id="bars"><p>9등급제</p><div class="bar" id="b9"></div><p>5등급제</p><div class="bar" id="b5"></div></div>
+<p class="note" id="bnote">막대 길이는 등급별 학생 비율입니다. 누적 비율은 9등급제 4·11·23·40·60·77·89·96·100%, 5등급제 10·34·66·90·100%입니다.</p>
+</div>
+</section>
+<style>footer{color:var(--sub);font-size:14px;padding:16px 0 32px}footer p{margin:0 0 8px}</style>
+</main>
+<footer><div class="in">
+<p>평균 환산은 경기진학지도협의회 「협력교 2025학년도 1학년 1~2학기 성적 분석자료」(63개교 16,110명)의 누적비 대응표를 따릅니다. 공식 환산이 아닌 참고값이며, 대학별 반영 방식과 다를 수 있습니다.</p>
+<p>입력한 성적은 이 기기에만 저장되고 전송되지 않습니다. 함께 쓰는 컴퓨터에서는 다 쓴 뒤 <button id="wipe" style="border:0;background:none;padding:8px 2px;color:var(--ink);text-decoration:underline">전체 지우기</button>를 눌러 주세요.</p>
+<p style="text-align:center;margin-top:16px">수원공업고등학교 인문진로교육부 염인선</p>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i), KEY='sugong-naesin-v1';
+const C9=[4,11,23,40,60,77,89,96,100], C5=[10,34,66,90,100], SEM=['1-1','1-2','2-1','2-2','3-1','3-2'];
+const cut=(C,g)=>g?C[g-1]:0;
+// 경기진학지도협의회 「협력교 2025학년도 1학년 1~2학기 성적 분석자료」 3쪽 대응표
+// i번째 값 = 5등급제 평균 (12+i)/12 에 해당하는 9등급제 평균
+const T=[1.39,1.53,1.73,1.87,2.03,2.18,2.31,2.45,2.61,2.73,2.88,3.0,3.16,3.28,3.41,3.54,3.68,3.8,3.95,4.08,4.21,4.34,4.48,4.61,4.75,4.87,5.0,5.12,5.24,5.33,5.47,5.59,5.71,5.83,5.98,6.09,6.25,6.36,6.5,6.61,6.72,6.81,6.94,7.05,7.18,7.3,7.45,7.62,8.97];
+const to5=a=>{if(a<=T[0])return 1;const i=T.findIndex(x=>x>=a);return i<0?5:(11+i+(a-T[i-1])/(T[i]-T[i-1]))/12};
+const byRank=(C,r,t,n)=>{const g=k=>C.findIndex(c=>k<=Math.round(n*c/100))+1,a=g(r),b=g(r+t-1);
+  if(a===b)return a;const m=(r+(t-1)/2)/n*100;return C.findIndex(c=>m<=c)+1};
+const blank=()=>['국어','수학','영어','전공1','전공2','전공3'].map(n=>({n,c:'',g:''}));
+const fresh=()=>({tab:'calc',mode:'5',sem:'1-1',way:'avg',d:{5:{},9:{}},conv:{avg:'',rank:'',ties:'',total:''}});
+let S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rows=()=>S.d[S.mode][S.sem]??=blank();
+const mean=L=>{let c=0,s=0;for(const r of L)if(r.g&&r.c){c+=+r.c;s+=r.c*r.g}return c?s/c:null};
+const f=x=>x==null?'–':(Math.round(x*100+1e-7)/100).toFixed(2);
+// 계기판: 왼쪽이 낮은 등급, 오른쪽 끝이 1등급
+let dialN=0;
+const dial=(n,v,big,cap,sub)=>{
+  if(n!==dialN){dialN=n;const at=(R,a)=>{const k=a*Math.PI/180;return (160-R*Math.cos(k)).toFixed(1)+' '+(160-R*Math.sin(k)).toFixed(1)},w=180/n;let h='';
+    for(let i=0;i<n;i++){const g=n-i,m=Math.round((i/(n-1))*100),a=i*w+.8,b=(i+1)*w-.8,[x,y]=at(131,i*w+w/2).split(' ');
+      h+=`<path d="M${at(152,a)}A152 152 0 0 1 ${at(152,b)}L${at(110,b)}A110 110 0 0 0 ${at(110,a)}Z" fill="color-mix(in srgb,var(--hi) ${m}%,var(--lo))"/><text x="${x}" y="${y}" fill="var(--${m>45?'onhi':'onlo'})">${g}</text>`}
+    for(let i=0;i<=n*2;i++)h+=`<path d="M${at(i%2?103:105,i*w/2)}L${at(i%2?99:96,i*w/2)}" stroke="var(--sub)" stroke-width="1.5"/>`;
+    $('arc').innerHTML=h}
+  $('needle').style.transform=`rotate(${v==null?0:(1-(v-.5)/n)*180}deg)`;$('needle').style.opacity=v==null?.35:1;
+  $('big').textContent=big;$('cap').textContent=cap;$('sub').textContent=sub};
+const span=()=>{const L=SEM.filter(k=>mean(S.d[S.mode][k]||[])!=null);return L.length>1?`${L[0]}~${L.at(-1)}학기`:L[0]+'학기'};
+const unit=()=>'단위';
+const press=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)};
+const opts=(n,v,u,h)=>`<option value="">${h}</option>`+Array.from({length:n},(_,i)=>`<option value="${i+1}"${v==i+1?' selected':''}>${i+1}${u}</option>`).join('');
+const bar=(e,r)=>{e.classList.toggle('major',/^전공/.test(r.n));e.lastChild.style.setProperty('--w',r.g?(+S.mode+1-r.g)/S.mode*100+'%':'0%')};
+
+function drawRows(){
+  $('unit').textContent='단위수';
+  $('rows').replaceChildren(...rows().map((r,i)=>{
+    const e=document.createElement('div');e.className='row';
+    e.innerHTML=`<input aria-label="과목명" maxlength="30" autocomplete="off"><select aria-label="단위수">${opts(10,r.c,unit(),'단위수')}</select><select aria-label="석차등급">${opts(+S.mode,r.g,"등급","등급")}</select><button class="x" aria-label="과목 삭제">×</button><i aria-hidden="true"></i>`;
+    const [n,c,g,x]=e.children;n.value=r.n;bar(e,r);
+    n.oninput=()=>{r.n=n.value;bar(e,r);save()};
+    c.onchange=()=>{r.c=c.value;result()};
+    g.onchange=()=>{r.g=g.value;bar(e,r);result()};
+    x.onclick=()=>{rows().splice(i,1);drawRows();result()};
+    return e}));
+}
+function bars(a,b){
+  const m=(id,C,on)=>$(id).innerHTML=C.map((c,i)=>`<span class="${on===i+1?'on':''}" style="width:${c-cut(C,i)}%">${i+1}</span>`).join('');
+  m('b9',C9,a);m('b5',C5,b);
+}
+function result(){
+  save();
+  if(S.tab==='calc'){
+    const all=mean(Object.values(S.d[S.mode]).flat()),miss=rows().filter(r=>r.g&&!r.c).length;
+    const sum=Object.values(S.d[S.mode]).flat().reduce((t,r)=>t+(r.g&&r.c?+r.c:0),0),sem=`${S.sem}학기만 ${f(mean(rows()))}`;
+    for(const b of $('sems').children)b.lastChild.textContent=f(mean(S.d[S.mode][b.dataset.v]||[]));
+    dial(+S.mode,all,f(all),all==null?'과목별 단위수와 등급을 골라 주세요':`${span()} 누적 평균 · 반영 ${sum}${unit()}`,S.mode==='9'?`${sem} · 5등급제 환산 ${f(all&&to5(all))}`:sem);
+    $('warn').textContent=miss?'단위수를 넣지 않은 과목은 계산에서 빠졌습니다.':'';
+    [...$('rows').children].forEach((e,i)=>e.children[1].classList.toggle('bad',!!(rows()[i].g&&!rows()[i].c)));
+    return;
+  }
+  const v=S.conv;let a=null,b=null,msg='';
+  if(S.way==='avg'){
+    const x=v.avg.trim()===''?null:Number(v.avg.replace(',','.'));
+    if(x!=null&&!(x>=1&&x<=9))msg='1부터 9 사이의 숫자를 넣어 주세요.';
+    else if(x!=null){a=x;b=to5(x);msg='전체 평균 등급을 비교하는 값입니다. 과목 하나의 등급은 ‘석차로’에서 확인하세요.'}
+    dial(5,b,f(b),'5등급제 환산 평균 (추정)',`9등급제 평균 ${f(a)}`);
+  }else{
+    const r=+v.rank,t=+(v.ties||1),n=+v.total,ok=[r,t,n].every(k=>Number.isInteger(k)&&k>0);
+    if(v.rank&&v.total){
+      if(!ok||r+t-1>n)msg='석차, 동점자, 수강자 수를 다시 확인해 주세요.';
+      else{a=byRank(C9,r,t,n);b=byRank(C5,r,t,n);msg=`상위 ${((r+(t-1)/2)/n*100).toFixed(1)}% (동점자는 중간석차 적용). 실제 등급은 성적표를 확인하세요.`}
+    }else msg='석차와 수강자 수를 넣으면 두 등급제의 예상 등급이 나옵니다. 동점 인원에는 본인도 넣습니다.';
+    dial(5,b,b?b+'등급':'–','5등급제 예상 등급',`9등급제 예상 ${a?a+'등급':'–'}`);
+    bars(a,b);
+  }
+  $('cmsg').textContent=msg;
+}
+function draw(){
+  press('tabs',S.tab);press('modes',S.mode);press('sems',S.sem);press('ways',S.way);
+  $('calc').hidden=S.tab!=='calc';$('conv').hidden=S.tab!=='conv';
+  $('f-avg').hidden=S.way!=='avg';$('f-rank').hidden=$('bars').hidden=$('bnote').hidden=S.way!=='rank';
+  for(const k in S.conv)$(k).value=S.conv[k];
+  drawRows();result();
+}
+// 지우기 단추는 두 번 눌러야 실행
+const twice=(b,fn)=>{const t=b.textContent;let on=0,h;b.onclick=()=>{clearTimeout(h);if(on){on=0;b.textContent=t;fn()}else{on=1;b.textContent='정말 지우기';h=setTimeout(()=>{on=0;b.textContent=t},4000)}}};
+function start(d){
+  let s=d&&d.S;
+  if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(s&&s.d&&s.conv)S={...fresh(),...s};
+  $('sems').innerHTML=SEM.map(s=>`<button id="sem-${s}" data-v="${s}">${s}<small></small></button>`).join('');
+  for(const [id,k] of [['tabs','tab'],['modes','mode'],['sems','sem'],['ways','way']])
+    $(id).onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){S[k]=v;draw()}};
+  for(const k in S.conv)$(k).oninput=()=>{S.conv[k]=$(k).value;result()};
+  $('qr').onclick=()=>$('qrd').showModal();
+  $('qrx').onclick=()=>$('qrd').close();
+  $('qrd').onclick=e=>{if(e.target===$('qrd'))$('qrd').close()};
+  $('add').onclick=()=>{rows().push({n:'',c:'',g:''});drawRows();result();$('rows').lastChild.children[0].focus()};
+  $('add-major').onclick=()=>{const k=Math.max(0,...rows().map(r=>+(/^전공\s*(\d+)$/.exec(r.n)?.[1]||0)))+1;rows().push({n:'전공'+k,c:'',g:''});drawRows();result();$('rows').lastChild.children[1].focus()};
+  twice($('clear'),()=>{S.d[S.mode][S.sem]=blank();draw()});
+  twice($('wipe'),()=>{S=fresh();draw();try{localStorage.removeItem(KEY)}catch(e){}});
+  draw();
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
